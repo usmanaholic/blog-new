@@ -72,11 +72,6 @@ export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
   title: 'Home',
   layout: [
     {
-      blockName: 'Hero Media',
-      blockType: 'mediaBlock',
-      // no media provided by default so it will gracefully render without background
-    },
-    {
       blockName: 'Intro Content',
       blockType: 'content',
       columns: [

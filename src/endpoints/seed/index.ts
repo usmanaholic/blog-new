@@ -9,6 +9,7 @@ import { imageHero1 } from './image-hero-1'
 import { post1 } from './post-1'
 import { post2 } from './post-2'
 import { post3 } from './post-3'
+import { sampleUniversities, sampleScholarships } from './universities-scholarships'
 
 const collections: CollectionSlug[] = [
   'categories',
@@ -18,6 +19,8 @@ const collections: CollectionSlug[] = [
   'forms',
   'form-submissions',
   'search',
+  'universities',
+  'scholarships',
 ]
 
 const globals: GlobalSlug[] = ['header', 'footer']
@@ -214,6 +217,131 @@ export const seed = async ({
       data: contactPageData({ contactForm: contactForm }),
     }),
   ])
+
+  payload.logger.info(`— Seeding universities...`)
+
+  await Promise.all(
+    sampleUniversities.map((university) =>
+      payload.create({
+        collection: 'universities',
+        depth: 0,
+        data: {
+          ...university,
+          _status: 'published',
+          overview: {
+            root: {
+              type: 'root',
+              children: [
+                {
+                  type: 'paragraph',
+                  children: [
+                    {
+                      type: 'text',
+                      text: `Learn more about ${university.name} and its programs.`,
+                      version: 1,
+                    },
+                  ],
+                  version: 1,
+                },
+              ],
+              version: 1,
+            },
+          },
+          admissionCriteria: {
+            root: {
+              type: 'root',
+              children: [
+                {
+                  type: 'paragraph',
+                  children: [
+                    {
+                      type: 'text',
+                      text: 'Minimum 60% in intermediate or equivalent. Entry test may be required.',
+                      version: 1,
+                    },
+                  ],
+                  version: 1,
+                },
+              ],
+              version: 1,
+            },
+          },
+          feeStructure: {
+            root: {
+              type: 'root',
+              children: [
+                {
+                  type: 'paragraph',
+                  children: [
+                    {
+                      type: 'text',
+                      text: 'Contact the university for current fee structure.',
+                      version: 1,
+                    },
+                  ],
+                  version: 1,
+                },
+              ],
+              version: 1,
+            },
+          },
+        },
+      }),
+    ),
+  )
+
+  payload.logger.info(`— Seeding scholarships...`)
+
+  await Promise.all(
+    sampleScholarships.map((scholarship) =>
+      payload.create({
+        collection: 'scholarships',
+        depth: 0,
+        data: {
+          ...scholarship,
+          _status: 'published',
+          description: {
+            root: {
+              type: 'root',
+              children: [
+                {
+                  type: 'paragraph',
+                  children: [
+                    {
+                      type: 'text',
+                      text: `Full scholarship opportunity for ${scholarship.country}. Contact admissions for details.`,
+                      version: 1,
+                    },
+                  ],
+                  version: 1,
+                },
+              ],
+              version: 1,
+            },
+          },
+          eligibility: {
+            root: {
+              type: 'root',
+              children: [
+                {
+                  type: 'paragraph',
+                  children: [
+                    {
+                      type: 'text',
+                      text: 'Strong academic performance required. Check official website for full requirements.',
+                      version: 1,
+                    },
+                  ],
+                  version: 1,
+                },
+              ],
+              version: 1,
+            },
+          },
+        },
+      }),
+    ),
+  )
 
   payload.logger.info(`— Seeding globals...`)
 

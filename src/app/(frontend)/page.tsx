@@ -1,6 +1,5 @@
-import PageTemplate, { generateMetadata } from './[slug]/page'
+import HomePage, { metadata } from './page.home'
 
-export default PageTemplate
+export default HomePage
 
-export { generateMetadata }
- 
+export { metadata }
